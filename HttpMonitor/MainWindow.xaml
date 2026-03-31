@@ -2,7 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
-        Title="HTTP Request Monitor" Height="750" Width="1100"
+        Title="Мониторинг HTTP-запросов" Height="750" Width="1100"
         Background="#1E1E2E">
 
     <Window.Resources>
@@ -75,41 +75,41 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Header -->
+        <!-- Заголовок -->
         <Border Grid.Row="0" Background="#2A2A3E" CornerRadius="8" Padding="16,10" Margin="4,4,4,8">
             <StackPanel Orientation="Horizontal">
-                <TextBlock Text="HTTP Request Monitor" FontSize="20" FontWeight="Bold"
+                <TextBlock Text="Мониторинг HTTP-запросов" FontSize="20" FontWeight="Bold"
                            Foreground="#E0E0FF" VerticalAlignment="Center"/>
-                <TextBlock x:Name="StatusIndicator" Text="   OFFLINE" Margin="20,0,0,0"
+                <TextBlock x:Name="StatusIndicator" Text="   ОТКЛЮЧЁН" Margin="20,0,0,0"
                            Foreground="#C0392B" FontWeight="Bold" VerticalAlignment="Center"/>
             </StackPanel>
         </Border>
 
-        <!-- Main Content -->
+        <!-- Основное содержимое -->
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="320"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <!-- LEFT PANEL -->
+            <!-- ЛЕВАЯ ПАНЕЛЬ -->
             <StackPanel Grid.Column="0">
 
-                <!-- Server Config -->
+                <!-- Настройки сервера -->
                 <Border Style="{StaticResource CardStyle}">
                     <StackPanel>
-                        <TextBlock Text="SERVER" FontSize="11" FontWeight="Bold"
+                        <TextBlock Text="СЕРВЕР" FontSize="11" FontWeight="Bold"
                                    Foreground="#5B5BF0" Margin="0,0,0,10"/>
-                        <TextBlock Text="Port" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Text="Порт" Style="{StaticResource LabelStyle}"/>
                         <TextBox x:Name="TxtPort" Text="8080" Style="{StaticResource InputStyle}" Margin="0,0,0,10"/>
                         <StackPanel Orientation="Horizontal">
-                            <Button x:Name="BtnStartServer" Content="Start Server"
+                            <Button x:Name="BtnStartServer" Content="Запустить сервер"
                                     Style="{StaticResource BtnStyle}" Click="BtnStartServer_Click" Margin="0,0,6,0"/>
-                            <Button x:Name="BtnStopServer" Content="Stop" IsEnabled="False"
+                            <Button x:Name="BtnStopServer" Content="Стоп" IsEnabled="False"
                                     Style="{StaticResource StopBtnStyle}" Click="BtnStopServer_Click"/>
                         </StackPanel>
 
-                        <!-- Stats -->
+                        <!-- Статистика -->
                         <Border Background="#12121F" CornerRadius="6" Padding="10" Margin="0,12,0,0">
                             <Grid>
                                 <Grid.ColumnDefinitions>
@@ -128,40 +128,40 @@
                                     <TextBlock Text="POST" Foreground="#606080" FontSize="10" HorizontalAlignment="Center"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="2" HorizontalAlignment="Center">
-                                    <TextBlock x:Name="TxtAvgTime" Text="0ms" FontSize="18" FontWeight="Bold"
+                                    <TextBlock x:Name="TxtAvgTime" Text="0мс" FontSize="18" FontWeight="Bold"
                                                Foreground="#F39C12" HorizontalAlignment="Center"/>
-                                    <TextBlock Text="Avg" Foreground="#606080" FontSize="10" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Среднее" Foreground="#606080" FontSize="10" HorizontalAlignment="Center"/>
                                 </StackPanel>
                             </Grid>
                         </Border>
                     </StackPanel>
                 </Border>
 
-                <!-- Client Config -->
+                <!-- Настройки клиента -->
                 <Border Style="{StaticResource CardStyle}" Margin="4,0,4,4">
                     <StackPanel>
-                        <TextBlock Text="CLIENT" FontSize="11" FontWeight="Bold"
+                        <TextBlock Text="КЛИЕНТ" FontSize="11" FontWeight="Bold"
                                    Foreground="#27AE60" Margin="0,0,0,10"/>
-                        <TextBlock Text="URL" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Text="URL-адрес" Style="{StaticResource LabelStyle}"/>
                         <TextBox x:Name="TxtUrl" Style="{StaticResource InputStyle}"
                                  Text="https://jsonplaceholder.typicode.com/posts" Margin="0,0,0,8"/>
-                        <TextBlock Text="Method" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Text="Метод" Style="{StaticResource LabelStyle}"/>
                         <ComboBox x:Name="CmbMethod" Margin="0,0,0,8" Padding="6,4"
                                   Background="#12121F" Foreground="#E0E0FF"
                                   BorderBrush="#3A3A5C" SelectionChanged="CmbMethod_SelectionChanged">
                             <ComboBoxItem Content="GET" IsSelected="True"/>
                             <ComboBoxItem Content="POST"/>
                         </ComboBox>
-                        <TextBlock Text="Request Body (JSON)" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Text="Тело запроса (JSON)" Style="{StaticResource LabelStyle}"/>
                         <TextBox x:Name="TxtBody" Style="{StaticResource InputStyle}" Height="70"
                                  TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,8"
-                                 IsEnabled="False" Text="{}{&quot;message&quot;: &quot;Hello Server!&quot;}"/>
-                        <Button x:Name="BtnSend" Content="Send Request"
+                                 IsEnabled="False" Text="{}{&quot;message&quot;: &quot;Привет, сервер!&quot;}"/>
+                        <Button x:Name="BtnSend" Content="Отправить запрос"
                                 Style="{StaticResource SendBtnStyle}" Click="BtnSend_Click"/>
 
                         <Border Background="#12121F" CornerRadius="6" Padding="10" Margin="0,10,0,0">
                             <StackPanel>
-                                <TextBlock Text="Response" Foreground="#606080" FontSize="10" Margin="0,0,0,4"/>
+                                <TextBlock Text="Ответ сервера" Foreground="#606080" FontSize="10" Margin="0,0,0,4"/>
                                 <TextBox x:Name="TxtResponse" Background="Transparent" BorderThickness="0"
                                          Foreground="#E0E0FF" IsReadOnly="True" TextWrapping="Wrap"
                                          Height="80" FontSize="11" VerticalScrollBarVisibility="Auto"/>
@@ -171,26 +171,26 @@
                 </Border>
             </StackPanel>
 
-            <!-- RIGHT PANEL -->
+            <!-- ПРАВАЯ ПАНЕЛЬ -->
             <Grid Grid.Column="1">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="200"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
 
-                <!-- Chart -->
+                <!-- График -->
                 <Border Grid.Row="0" Style="{StaticResource CardStyle}">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
-                        <TextBlock Grid.Row="0" Text="REQUEST LOAD (per 10 seconds)"
+                        <TextBlock Grid.Row="0" Text="НАГРУЗКА (запросов за 10 секунд)"
                                    FontSize="11" FontWeight="Bold" Foreground="#5B5BF0" Margin="0,0,0,6"/>
                         <lvc:CartesianChart Grid.Row="1" x:Name="RequestChart" Hoverable="False"
                                             DataTooltip="{x:Null}" Background="Transparent">
                             <lvc:CartesianChart.Series>
-                                <lvc:LineSeries x:Name="ChartSeries" Title="Requests"
+                                <lvc:LineSeries x:Name="ChartSeries" Title="Запросы"
                                                 Stroke="#5B5BF0" StrokeThickness="2"
                                                 PointGeometrySize="6" Fill="#225B5BF0"/>
                             </lvc:CartesianChart.Series>
@@ -212,7 +212,7 @@
                     </Grid>
                 </Border>
 
-                <!-- Logs -->
+                <!-- Логи -->
                 <Border Grid.Row="1" Style="{StaticResource CardStyle}">
                     <Grid>
                         <Grid.RowDefinitions>
@@ -227,19 +227,19 @@
                                 <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" Text="REQUEST LOGS"
+                            <TextBlock Grid.Column="0" Text="ЖУРНАЛ ЗАПРОСОВ"
                                        FontSize="11" FontWeight="Bold" Foreground="#5B5BF0"
                                        VerticalAlignment="Center" Margin="0,0,12,0"/>
-                            <TextBlock Grid.Column="2" Text="Filter:" Foreground="#A0A0C0"
+                            <TextBlock Grid.Column="2" Text="Фильтр:" Foreground="#A0A0C0"
                                        VerticalAlignment="Center" Margin="0,0,6,0"/>
                             <ComboBox x:Name="CmbFilter" Grid.Column="3" Width="90"
                                       Background="#12121F" Foreground="#E0E0FF" BorderBrush="#3A3A5C"
                                       Padding="4,2" SelectionChanged="CmbFilter_SelectionChanged">
-                                <ComboBoxItem Content="All" IsSelected="True"/>
+                                <ComboBoxItem Content="Все" IsSelected="True"/>
                                 <ComboBoxItem Content="GET"/>
                                 <ComboBoxItem Content="POST"/>
                             </ComboBox>
-                            <Button Grid.Column="4" Content="Save Logs" Style="{StaticResource BtnStyle}"
+                            <Button Grid.Column="4" Content="Сохранить логи" Style="{StaticResource BtnStyle}"
                                     Margin="6,0,0,0" Click="BtnSaveLogs_Click"/>
                         </Grid>
                         <TextBox x:Name="TxtLogs" Grid.Row="1"
@@ -252,14 +252,14 @@
             </Grid>
         </Grid>
 
-        <!-- Footer -->
+        <!-- Нижняя панель -->
         <Border Grid.Row="2" Background="#2A2A3E" CornerRadius="8" Padding="12,6" Margin="4,8,4,4">
             <StackPanel Orientation="Horizontal">
-                <TextBlock x:Name="TxtUptime" Text="Uptime: --" Foreground="#606080" FontSize="11"/>
+                <TextBlock x:Name="TxtUptime" Text="Время работы: --" Foreground="#606080" FontSize="11"/>
                 <TextBlock Text="  |  " Foreground="#3A3A5C" FontSize="11"/>
-                <TextBlock x:Name="TxtMsgCount" Text="Stored messages: 0" Foreground="#606080" FontSize="11"/>
+                <TextBlock x:Name="TxtMsgCount" Text="Сохранено сообщений: 0" Foreground="#606080" FontSize="11"/>
                 <TextBlock Text="  |  " Foreground="#3A3A5C" FontSize="11"/>
-                <TextBlock x:Name="TxtLastRequest" Text="Last request: --" Foreground="#606080" FontSize="11"/>
+                <TextBlock x:Name="TxtLastRequest" Text="Последний запрос: --" Foreground="#606080" FontSize="11"/>
             </StackPanel>
         </Border>
     </Grid>
